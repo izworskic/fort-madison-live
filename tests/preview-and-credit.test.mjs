@@ -23,4 +23,5 @@ test('the tool names its maker apart from its data sources',()=>{
   assert.match(page,/author:\{"@id":"https:\/\/chrisizworski\.com\/#person"\}/);
   assert.match(page,/"@type":"Person","@id":"https:\/\/chrisizworski\.com\/#person",name:"Chris Izworski"/);
   assert.match(layout,/authors:\[\{name:"Chris Izworski"/);
+  assert.match(layout,/title:\{default:"[^"]+ \| Chris Izworski",template:/,'the page title names its maker');
 });
