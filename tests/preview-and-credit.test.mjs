@@ -1,0 +1,26 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+
+test('previews and the canonical share the published address',()=>{
+  const layout=fs.readFileSync('app/layout.tsx','utf8');
+  assert.match(layout,/const canonical="https:\/\/chrisizworski\.com\/national-tools\/fort-madison-live\/";/);
+  assert.match(layout,/metadataBase:new URL\(canonical\)/);
+  assert.doesNotMatch(layout,/vercel\.app/);
+});
+
+test('both preview images describe themselves the same way without a request date',()=>{
+  const og=fs.readFileSync('app/opengraph-image.tsx','utf8'), twitter=fs.readFileSync('app/twitter-image.tsx','utf8');
+  for(const source of [og,twitter]) {
+    assert.match(source,/export const alt="Fort Madison Live: trains, barges and swing bridge openings";/);
+    assert.doesNotMatch(source,/<br\s*\/>|new Date\(/);
+  }
+});
+
+test('the tool names its maker apart from its data sources',()=>{
+  const page=fs.readFileSync('app/page.tsx','utf8'), layout=fs.readFileSync('app/layout.tsx','utf8');
+  assert.match(page,/Built by <a rel="author" href="https:\/\/chrisizworski\.com\/chris-izworski\/">Chris Izworski<\/a>/);
+  assert.match(page,/author:\{"@id":"https:\/\/chrisizworski\.com\/#person"\}/);
+  assert.match(page,/"@type":"Person","@id":"https:\/\/chrisizworski\.com\/#person",name:"Chris Izworski"/);
+  assert.match(layout,/authors:\[\{name:"Chris Izworski"/);
+});

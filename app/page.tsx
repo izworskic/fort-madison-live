@@ -13,7 +13,8 @@ export default async function Home(){
   const schema={
     "@context":"https://schema.org",
     "@graph":[
-      {"@type":"WebApplication",name:"Fort Madison Bridge Opening & Train Watch",url:site,applicationCategory:"TravelApplication",operatingSystem:"Web",description:"Predict likely Fort Madison swing bridge opening windows from commercial tow activity and combine them with train timing, the Southwest Chief and a live camera.",areaServed:{"@type":"City",name:"Fort Madison",addressRegion:"IA"}},
+      {"@type":"WebApplication",name:"Fort Madison Bridge Opening & Train Watch",url:site,applicationCategory:"TravelApplication",operatingSystem:"Web",description:"Predict likely Fort Madison swing bridge opening windows from commercial tow activity and combine them with train timing, the Southwest Chief and a live camera.",areaServed:{"@type":"City",name:"Fort Madison",addressRegion:"IA"},author:{"@id":"https://chrisizworski.com/#person"}},
+      {"@type":"Person","@id":"https://chrisizworski.com/#person",name:"Chris Izworski",url:"https://chrisizworski.com/"},
       {"@type":"FAQPage",mainEntity:[
         {"@type":"Question",name:"When does the Fort Madison swing bridge open?",acceptedAnswer:{"@type":"Answer",text:"There is no simple public daily opening schedule. River traffic has right-of-way, so openings depend on approaching vessels. Fort Madison Live uses recent commercial tow observations from nearby Mississippi River locks to estimate watch windows; estimates are not official bridge schedules."}},
         {"@type":"Question",name:"How often does the Fort Madison bridge open?",acceptedAnswer:{"@type":"Answer",text:"Fort Madison tourism materials report roughly 2,000 swing-span openings per year for river traffic, with a typical tow opening lasting about 15 to 20 minutes."}},
@@ -92,7 +93,7 @@ export default async function Home(){
       </div>
     </section>
 
-    <footer><div><b>Fort Madison Bridge + Train Watch</b><p>Independent prediction and interpretation tool. Modeled bridge-opening windows are estimates, not official BNSF bridge schedules.</p></div><div><a href={methodology}>Methodology & data truth</a><a href="https://www.visitfortmadison.com/railfanning" target="_blank" rel="noreferrer">Official Fort Madison railfanning guide ↗</a><a href="https://chrisizworski.com/national-tools/">More national tools</a></div></footer>
+    <footer><div><b>Fort Madison Bridge + Train Watch</b><p>Independent prediction and interpretation tool. Modeled bridge-opening windows are estimates, not official BNSF bridge schedules.</p><p>Built by <a rel="author" href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a>.</p></div><div><a href={methodology}>Methodology & data truth</a><a href="https://www.visitfortmadison.com/railfanning" target="_blank" rel="noreferrer">Official Fort Madison railfanning guide ↗</a><a href="https://chrisizworski.com/national-tools/">More national tools</a></div></footer>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/>
   </main>;
 }
