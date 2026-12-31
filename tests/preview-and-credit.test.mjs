@@ -9,10 +9,12 @@ test('previews and the canonical share the published address',()=>{
   assert.doesNotMatch(layout,/vercel\.app/);
 });
 
-test('both preview images describe themselves the same way without a request date',()=>{
+test('X visibly credits the creator while retaining the original topic and undated preview',()=>{
   const og=fs.readFileSync('app/opengraph-image.tsx','utf8'), twitter=fs.readFileSync('app/twitter-image.tsx','utf8');
+  assert.match(og,/export const alt="Fort Madison Live: trains, barges and swing bridge openings";/);
+  assert.match(twitter,/export const alt="Fort Madison Live: trains, barges and swing bridge openings[.] Tool by Chris Izworski[.]";/);
+  assert.ok(twitter.includes('>Chris Izworski</span>'));
   for(const source of [og,twitter]) {
-    assert.match(source,/export const alt="Fort Madison Live: trains, barges and swing bridge openings";/);
     assert.doesNotMatch(source,/<br\s*\/>|new Date\(/);
   }
 });
